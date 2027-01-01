@@ -1,0 +1,34 @@
+{
+  "name": "simprr-home",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "start": "next start",
+    "build": "next build",
+    "typecheck": "next typegen && tsc --noEmit",
+    "lint": "eslint src scripts tests",
+    "test": "node --test tests/*.test.mjs",
+    "post": "node scripts/post.mjs"
+  },
+  "engines": { "node": ">=24" },
+  "packageManager": "pnpm@10.34.5",
+  "dependencies": {
+    "geist": "1.7.0",
+    "next": "16.3.3",
+    "react": "19.2.6",
+    "react-dom": "19.2.6",
+    "react-markdown": "10.1.0",
+    "remark-gfm": "4.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "24",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "eslint": "^9.16.0",
+    "eslint-config-next": "16.3.3",
+    "typescript": "~5.9.3"
+  }
+}
