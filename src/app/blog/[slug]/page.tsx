@@ -41,7 +41,11 @@ export default async function Article(props: PageProps<'/blog/[slug]'>) {
       <h1>{title}</h1>
       <div className="byline"><i>Luke</i><time dateTime={date}>{date.replaceAll('-', '.')}</time></div>
       <div className="prose">
-        <Markdown skipHtml remarkPlugins={[remarkGfm]}>{body}</Markdown>
+        <Markdown skipHtml remarkPlugins={[remarkGfm]} components={{
+          a: ({ href, title, children }) => href?.startsWith('/blog/')
+            ? <Link href={href} title={title}>{children}</Link>
+            : <a href={href} title={title}>{children}</a>,
+        }}>{body}</Markdown>
       </div>
     </article>
   )
