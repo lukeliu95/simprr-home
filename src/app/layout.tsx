@@ -32,7 +32,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <Link href="/#projects">项目</Link>
             <Link href="/blog">博客</Link>
           </nav>
-          <a href={authorUrl} className="author" aria-label="作者 Luke 的 GitHub">
+          <a href={authorUrl} className="author" aria-label="作者 Luke 的 X 主页">
             作者 <i>Luke</i> <Arrow diagonal />
           </a>
         </header>

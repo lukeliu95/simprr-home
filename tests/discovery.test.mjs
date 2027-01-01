@@ -23,7 +23,11 @@ test('每件作品都有唯一、稳定的英文片段地址', () => {
 test('分享图存在，规范网址、摘要和文章标题与结构化数据相符', () => {
   const info = { title: '测试文稿', path: '/blog/first', date: '2027-01-01', description: '一段说明' }
   const meta = pageMetadata(info)
-  const doc = pageGraph(info, 'BlogPosting')['@graph'].at(-1)
+  const graph = pageGraph(info, 'BlogPosting')['@graph']
+  const doc = graph.at(-1)
+  const author = graph.find(item => item['@type'] === 'Person')
+  assert.equal(author.url, 'https://x.com/LukeLiu95')
+  assert.deepEqual(meta.openGraph.authors, [author.url])
   assert.equal(meta.alternates.canonical, absolute(info.path))
   assert.equal(meta.openGraph.url, doc.url)
   assert.equal(meta.openGraph.description, doc.description)
