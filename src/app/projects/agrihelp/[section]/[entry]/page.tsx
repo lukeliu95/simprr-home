@@ -6,6 +6,7 @@ import { notFound } from 'next/navigation'
 import Markdown from 'react-markdown'
 import { absolute, pageGraph, pageMetadata } from '@/lib/discovery'
 import { gardenPages, gardenPath, questions, vegetables } from '@/lib/garden'
+import { GuideText } from '@/app/garden/guide-text'
 import { StructuredData } from '@/app/structured-data'
 import '@/app/garden/garden.css'
 
@@ -23,7 +24,8 @@ async function article({ params }: Props) {
   const markdown = readFileSync(join(process.cwd(), 'garden', guide.section, guide.slug + '.md'), 'utf8')
   const [heading, description, ...rest] = markdown.trim().split(/\r?\n\r?\n/)
   if (heading !== '# ' + guide.title || !description || !rest.length) throw Error(guide.path)
-  const info = { path: guide.path, title: guide.title + ' · 家庭种菜指南 · SImprr', description }
+  const image = 'cover' in guide ? { url: absolute(guide.cover), alt: guide.illustration } : undefined
+  const info = { path: guide.path, title: guide.title + ' · 家庭种菜指南 · SImprr', description, image }
   const question = guide.section === 'questions' ? guide : undefined
   return { guide, info, question, body: rest.join('\n\n') }
 }
@@ -53,7 +55,13 @@ export default async function Guide(props: Props) {
         }),
       })} />
       <Link className="back" href={gardenPath + '#' + guide.section}>← 家庭种菜指南</Link>
-      <h1>{guide.title}</h1>
+      {'cover' in guide ? (
+        <div className="garden-heading">
+          <h1><GuideText>{guide.title}</GuideText></h1>
+          <Image src={guide.cover} alt={guide.illustration} width={204} height={204}
+            sizes="(max-width: 680px) 31vw, 204px" loading="eager" />
+        </div>
+      ) : <h1>{guide.title}</h1>}
       {question && (
         <div className="byline">
           {question.credit}

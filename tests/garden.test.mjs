@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
 import { readFileSync, readdirSync } from 'node:fs'
 import test from 'node:test'
 import index from '../garden/index.json' with { type: 'json' }
@@ -73,4 +74,24 @@ test('中文问答保留插图、署名和参考来源', () => {
   }
   assert.equal(figures.size, 4)
   assert.equal(citations, 11)
+})
+
+test('每套种植方案和每种蔬菜均有独立、透明的插图和中文说明', () => {
+  const images = new Set()
+  const labels = new Set()
+  for (const group of ['plans', 'vegetables']) {
+    for (const { slug, illustration } of index[group]) {
+      assert.match(illustration, /\p{Script=Han}/u, slug)
+      assert.ok(!labels.has(illustration), slug)
+      labels.add(illustration)
+      const data = readFileSync('public/garden/' + group + '/' + slug + '.webp')
+      assert.equal(data.toString('ascii', 8, 16), 'WEBPVP8X', slug)
+      assert.ok(data[20] & 0x10, slug + ' 应有透明通道')
+      assert.equal(data.readUIntLE(24, 3), data.readUIntLE(27, 3), slug + ' 应为正方形')
+      const digest = createHash('sha256').update(data).digest('hex')
+      assert.ok(!images.has(digest), slug + ' 与其他插图重复')
+      images.add(digest)
+    }
+  }
+  assert.equal(images.size, 22)
 })

@@ -1,9 +1,11 @@
 'use client'
 
+import Image from 'next/image'
 import Link from 'next/link'
 import { useState, useSyncExternalStore } from 'react'
 import { plans, questions, vegetables } from '@/lib/garden'
 import { Arrow } from '../graphics'
+import { GuideText } from './guide-text'
 import { Soil } from './soil'
 
 // 兼容旧中文搜索链接，同时保留预渲染的完整目录。
@@ -46,8 +48,9 @@ export function Explorer() {
         {crops.map(crop => (
           <li key={crop.slug}>
             <Link href={crop.path} prefetch={false}>
+              <Image src={crop.cover} alt="" width={128} height={128} sizes="(max-width: 760px) 100px, 128px" />
               <h3>{crop.title}</h3>
-              <span>{crop.sun}</span>
+              <span><GuideText>{crop.sun}</GuideText></span>
               <span>采收约需 {crop.harvest}</span>
             </Link>
           </li>
@@ -102,7 +105,11 @@ export function Explorer() {
               {spaces.map(plan => (
                 <li key={plan.slug}>
                   <Link href={plan.path} prefetch={false}>
-                    <div><h3>{plan.title}</h3><span>{plan.sun}</span></div>
+                    <Image src={plan.cover} alt="" width={88} height={88} sizes="(max-width: 760px) 68px, 88px" />
+                    <div>
+                      <h3><GuideText>{plan.title}</GuideText></h3>
+                      <span><GuideText>{plan.sun}</GuideText></span>
+                    </div>
                     <Arrow />
                   </Link>
                 </li>
