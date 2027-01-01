@@ -1,0 +1,108 @@
+'use client'
+
+import Link from 'next/link'
+import { useState } from 'react'
+import { plans, questions, vegetables } from '@/lib/garden'
+import { Arrow } from '../graphics'
+import { Soil } from './soil'
+
+export function Explorer() {
+  const [query, setQuery] = useState('')
+  const [light, setLight] = useState('')
+  const terms = query.trim().split(/\s+/).filter(Boolean)
+  const searching = !!terms.length || !!light
+  const matches = (text: string) => terms.every(term => text.includes(term))
+  const includes = (entry: typeof plans[number]) =>
+    (!light || entry.light === light) && matches([entry.title, entry.light, entry.sun, ...entry.tags].join(' '))
+  const crops = vegetables.filter(includes)
+  const spaces = plans.filter(includes)
+  const articles = questions.filter(q => {
+    const crop = vegetables.find(v => v.slug === q.crop)
+    return crop && includes({ ...crop, title: q.title + ' ' + crop.title })
+  })
+  const count = crops.length + spaces.length + articles.length
+
+  function clear() {
+    setQuery('')
+    setLight('')
+  }
+
+  const cropList = crops.length > 0 && (
+    <section id="vegetables">
+      <h2>蔬菜与香草 <sup>{crops.length}</sup></h2>
+      <ul className="garden-crops">
+        {crops.map(crop => (
+          <li key={crop.slug}>
+            <Link href={crop.path} prefetch={false}>
+              <h3>{crop.title}</h3>
+              <span>{crop.sun}</span>
+              <span>采收约需 {crop.harvest}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+
+  const reading = articles.length > 0 && (
+    <section id="questions">
+      <h2>种植问答 <sup>{articles.length}</sup></h2>
+      <ul className="garden-plans">
+        {articles.map(q => (
+          <li key={q.slug}><a href={q.path}><h3>{q.title}</h3><Arrow /></a></li>
+        ))}
+      </ul>
+    </section>
+  )
+
+  return (
+    <>
+      <div className="garden-toolbar">
+        <search>
+          <input type="search" aria-label="搜索种菜指南" placeholder="搜菜名、季节或环境"
+            maxLength={60} value={query} onChange={e => setQuery(e.target.value)} />
+          <select aria-label="按光照筛选" value={light} onChange={e => setLight(e.target.value)}>
+            <option value="">全部光照</option>
+            <option>散射光</option>
+            <option>半日照</option>
+            <option>充足日照</option>
+          </select>
+        </search>
+        <div className="garden-jump">
+          {searching ? <button onClick={clear}>清除筛选</button> : <>
+            <a href="#plans">选方案</a>
+            <a href="#vegetables">查蔬菜</a>
+            <a href="#questions">种植问答</a>
+          </>}
+          <a href="#soil">算土量</a>
+          <a href="#languages">多语言</a>
+        </div>
+      </div>
+      <p role="status" className={searching ? 'garden-status' : 'sr-only'}>
+        {searching && (count ? '找到 ' + count + ' 项' : '没有匹配的指南。试试「生菜」或「北阳台」，也可以清除筛选。')}
+      </p>
+      {searching && cropList}
+      {searching && reading}
+      <div className="garden-columns">
+        {spaces.length > 0 && (
+          <section id="plans">
+            <h2>居家种菜方案 <sup>{spaces.length}</sup></h2>
+            <ul className="garden-plans">
+              {spaces.map(plan => (
+                <li key={plan.slug}>
+                  <Link href={plan.path} prefetch={false}>
+                    <div><h3>{plan.title}</h3><span>{plan.sun}</span></div>
+                    <Arrow />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+        <Soil />
+      </div>
+      {!searching && cropList}
+      {!searching && reading}
+    </>
+  )
+}
