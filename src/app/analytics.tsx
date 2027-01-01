@@ -103,10 +103,18 @@ export function recordFilter(category: string) {
   record('project_filter', { project_category: category })
 }
 
-function projectClick(event: MouseEvent) {
-  const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[data-project]') : null
-  if (!link?.dataset.project || !link.dataset.destination) return
-  record('project_click', { project_id: link.dataset.project, destination_type: link.dataset.destination })
+function articleId(path: string) {
+  return /^\/blog\/([a-z0-9-]+)$/.exec(path)?.[1]
+}
+
+function linkClick(event: MouseEvent) {
+  const anchor = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href]') : null
+  if (anchor?.origin === location.origin) {
+    const slug = articleId(anchor.pathname)
+    if (slug) record('article_click', { article_id: slug })
+  }
+  if (!anchor?.dataset.project || !anchor.dataset.destination) return
+  record('project_click', { project_id: anchor.dataset.project, destination_type: anchor.dataset.destination })
 }
 
 export function Analytics({ id, origin }: { id: string; origin: string }) {
@@ -127,13 +135,28 @@ export function Analytics({ id, origin }: { id: string; origin: string }) {
       return
     }
     if (!enabled) start(id, url)
+    const slug = articleId(path)
     if (previous !== url) {
       const from = referrer()
       previous = url
-      record('page_view', { page_title: document.title, page_referrer: from })
+      record('page_view', { page_title: document.title, page_referrer: from, ...(slug && { article_id: slug }) })
     }
-    document.addEventListener('click', projectClick, true)
-    return () => document.removeEventListener('click', projectClick, true)
+    document.addEventListener('click', linkClick, true)
+    // 只记录最后一段进入视口，无法据此判断读者是否读完。
+    const end = document.querySelector('article .prose > :last-child')
+    let observer: IntersectionObserver | undefined
+    if (slug && end && 'IntersectionObserver' in window) {
+      observer = new IntersectionObserver(entries => {
+        if (previous !== url || !entries.some(entry => entry.isIntersecting)) return
+        observer?.disconnect()
+        record('article_end', { article_id: slug })
+      })
+      observer.observe(end)
+    }
+    return () => {
+      observer?.disconnect()
+      document.removeEventListener('click', linkClick, true)
+    }
   }, [choice, id, origin, path])
 
   if (!choice) return null
@@ -152,7 +175,7 @@ export function Analytics({ id, origin }: { id: string; origin: string }) {
             <p>允许 Google Analytics 统计访问和点击吗？</p>
             <details>
               <summary>数据说明</summary>
-              <p>同意后，Google 会通过 Cookie 统计浏览的页面、来源网站、项目点击和分类筛选。无需登录，不用于广告。选择保留 180 天，可在页脚撤回。<a href="https://policies.google.com/privacy?hl=zh-CN">Google 隐私政策</a></p>
+              <p>同意后，Google 会通过 Cookie 统计浏览的页面、来源网站、文章点击、是否滑到文末、项目点击和分类筛选。无需登录，不用于广告。选择保留 180 天，可在页脚撤回。<a href="https://policies.google.com/privacy?hl=zh-CN">Google 隐私政策</a></p>
             </details>
           </div>
           <div className="choices">

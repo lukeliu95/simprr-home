@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { readFileSync } from 'node:fs'
-import { excerpt } from '../src/lib/excerpt.mjs'
+import { articleDetails, excerpt } from '../src/lib/excerpt.mjs'
 import { absolute, jsonLd, pageGraph, pageMetadata, projectList } from '../src/lib/discovery.ts'
 import { projects, catalog } from '../src/lib/projects.ts'
 
@@ -50,4 +50,18 @@ test('JSON-LD 中的文章文本不能提前结束脚本', () => {
   const input = { headline: '标题</script><p>正文</p>' }
   assert(!jsonLd(input).includes('<'))
   assert.deepEqual(JSON.parse(jsonLd(input)), input)
+})
+
+test('文章摘要与本地封面同时用于搜索、分享和结构化数据', () => {
+  const body = '<!-- 摘要 文章摘要 -->\n\n开头\n\n![封面文字](/blog/demo/cover.png)'
+  const { description, cover } = articleDetails(body)
+  assert.equal(description, '文章摘要')
+  assert.equal(cover.alt, '封面文字')
+  const image = { url: absolute(cover.url), alt: cover.alt }
+  const info = { path: '/blog/demo', title: '测试', date: '2027-01-01', description, image }
+  assert.equal(pageMetadata(info).openGraph.images[0].url, image.url)
+  assert.equal(pageMetadata(info).twitter.images[0].alt, image.alt)
+  assert.equal(pageGraph(info, 'BlogPosting')['@graph'].at(-1).image, image.url)
+  assert.deepEqual(articleDetails('只有正文'), { description: '只有正文', cover: undefined })
+  assert.equal(articleDetails('![远程](https://example.com/a.png)').cover, undefined)
 })

@@ -15,11 +15,12 @@ type PageInfo = {
   path: string
   title: string
   description: string
+  image?: { url: string; alt: string }
   date?: string
   empty?: boolean
 }
 
-export function pageMetadata({ path, title, description, date, empty }: PageInfo): Metadata {
+export function pageMetadata({ path, title, description, date, empty, image = shareImage }: PageInfo): Metadata {
   const url = absolute(path)
   return {
     title: { absolute: title },
@@ -28,10 +29,10 @@ export function pageMetadata({ path, title, description, date, empty }: PageInfo
     robots: empty ? { index: false, follow: true } : undefined,
     openGraph: {
       siteName: 'SImprr', locale: 'zh_CN', title, description, url,
-      images: [shareImage],
+      images: [image],
       ...(date ? { type: 'article', authors: [authorUrl], publishedTime: date } : { type: 'website' }),
     },
-    twitter: { card: 'summary_large_image', title, description, images: [shareImage] },
+    twitter: { card: 'summary_large_image', title, description, images: [image] },
   }
 }
 
@@ -72,7 +73,7 @@ export function pageGraph(info: PageInfo, type: 'CollectionPage' | 'WebPage' | '
       {
         '@type': type, '@id': url + '#page', url, name: info.title, description: info.description,
         inLanguage: 'zh-CN', isPartOf: site, author,
-        image: shareImage.url, datePublished: info.date, ...fields,
+        image: info.image?.url ?? shareImage.url, datePublished: info.date, ...fields,
       },
     ],
   }
