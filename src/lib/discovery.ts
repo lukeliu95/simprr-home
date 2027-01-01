@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 export const siteOrigin = new URL(process.env.SITE_URL || 'https://simprr.com').origin
-export const authorUrl = 'https://github.com/lukeliu95'
+export const authorUrl = 'https://x.com/LukeLiu95'
 export const absolute = (path: string) => new URL(path, siteOrigin).href
 
 const author = { '@id': absolute('/#luke') }
