@@ -15,14 +15,15 @@
 .garden-intro h1 { align-self: end; font-size: clamp(2.2rem, 4vw, 3.6rem); }
 .garden-intro p { margin-top: 12px; align-self: start; font-size: 1.06rem; }
 .garden-intro img { display: block; width: 100%; height: auto; grid-area: 1 / 2 / 3; }
-.garden-toolbar, .garden-jump, .garden-languages, .garden search, .garden-fields, .garden-result {
+.garden-toolbar, .garden-jump, #info, .garden search, .garden-fields, .garden-result {
   display: flex; align-items: center;
 }
 .garden-toolbar { gap: 14px 4%; justify-content: space-between; margin-bottom: 34px; }
 .garden search { gap: 10px; flex: 1; }
 .garden search input { flex: 1; width: 100%; }
-.garden-jump, .garden-languages { flex-wrap: wrap; gap: 0 clamp(16px,2vw,32px); }
-.garden-jump a, .garden-jump button, .garden-languages a {
+.garden #info { margin-bottom: 0; padding-top: 16px; color: var(--soft); }
+.garden-jump, #info { flex-wrap: wrap; gap: 0 clamp(16px,2vw,32px); }
+.garden-jump a, .garden-jump button, #info a {
   display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; font-size: .94rem;
 }
 .garden-jump a, .garden-jump button { color: var(--accent); }
@@ -75,3 +76,14 @@
   .garden search :is(select,input) { padding-inline: 7px; }
   .garden-fields { gap: 8px; }
 }
+
+.garden-page .byline { color: var(--soft); font-size: .92rem; }
+.garden-page .prose p:has(> img) { margin: 1.6em 0 .6em; }
+.garden-page .prose p > img { display: block; margin: 0; width: 100%; }
+.garden-page .prose p:has(> em:only-child) {
+  color: var(--soft);
+  font-size: .93rem;
+  line-height: 1.7;
+  margin-bottom: .3em;
+}
+.garden-page .prose em:only-child { font-style: normal; }

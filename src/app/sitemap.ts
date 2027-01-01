@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next'
-import { guides } from '@/lib/garden'
+import { gardenPages } from '@/lib/garden'
 import { posts } from '@/lib/posts.mjs'
 import { projects } from '@/lib/projects'
 
@@ -10,7 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     '/', ...(entries.length ? ['/blog'] : []),
     ...projects.map(({ slug }) => `/projects/${slug}`),
-    ...guides.map(guide => guide.path),
+    ...gardenPages.map(guide => guide.path),
     ...entries.map(({ slug }) => `/blog/${slug}`),
   ].map(path => ({ url: new URL(path, origin).href }))
 }
