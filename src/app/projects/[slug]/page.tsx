@@ -32,9 +32,8 @@ export default async function Project(props: PageProps<'/projects/[slug]'>) {
             ? <a className="launch" href={project.url}>打开 {project.name} <Arrow diagonal /></a>
             : <p>{project.name}</p>}
         </div>
-        {project.cover &&
-          <Image className="plate" src={project.cover} alt="" width={1448} height={1086}
-            sizes="(max-width: 520px) 30vw, 220px" preload />}
+        <Image className="plate" src={project.cover} alt={project.illustration} width={1448} height={1086}
+          sizes="(max-width: 520px) 30vw, 220px" preload />
       </div>
       <div className="prose">
         {project.sections.map(({ heading, text }) => (

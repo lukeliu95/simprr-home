@@ -214,48 +214,72 @@ footer > svg { color: var(--accent); }
 .filters button:hover { color: var(--accent); }
 .catalog-head select { display: none; }
 .collection {
-  display: grid;
-  grid-template-columns: 18% 1fr;
-  padding: 16px 0 22px;
   border-top: 1px solid var(--rule);
+  padding: 32px 0 42px;
 }
-.collection h3 { font-size: 1.2rem; line-height: 1.5; margin-top: 16px; }
-.collection ul { margin: 0; padding: 0; list-style: none; }
+.collection h3 {
+  color: var(--accent);
+  font: 520 .96rem/1.6 var(--font-geist-sans), sans-serif;
+  letter-spacing: .08em;
+  margin: 0 0 25px;
+}
+.collection ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 38px clamp(40px, 5vw, 78px);
+  list-style: none;
+  padding: 0;
+}
 .work {
   position: relative;
   display: grid;
-  grid-template-columns: 1fr 80px;
-  gap: 0 16px;
+  grid-template-columns: 31% 1fr;
   align-items: center;
+  gap: clamp(18px, 2vw, 30px);
+  min-width: 0;
 }
-.work + .work { border-top: 1px solid #efeeeb; }
-.work-main {
-  display: grid;
-  grid-template-columns: 178px 1fr auto;
-  gap: 10px 16px;
-  align-items: center;
-  padding-block: 14px;
-  min-height: 60px;
+.work-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
 }
-.work-name { font: 600 1.25rem/1.5 var(--serif); overflow-wrap: anywhere; }
-.work-summary { font-size: .9rem; line-height: 1.7; color: var(--body); }
-.work-code, .work-action {
+.work-copy { min-width: 0; align-self: start; }
+.work-name {
+  font: 600 1.48rem/1.35 var(--serif);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.work-summary {
+  font-size: .94rem;
+  line-height: 1.76;
+  margin: 10px 0 3px;
+  color: var(--body);
+  text-wrap: balance;
+}
+.work-links { display: flex; flex-wrap: wrap; gap: 0 22px; }
+.work-links a {
   display: inline-flex;
-  justify-self: end;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
+  min-height: 44px;
+  font-size: .85rem;
   color: var(--soft);
-  font-size: .83rem;
 }
-.work-main.repo-only { grid-column: 1 / -1; }
-.work-code { min-height: 44px; }
-.work .arrow { width: 13px; }
-.work-main:hover .work-action, .work-code:hover { color: var(--accent); }
-@media (max-width: 1040px) {
-  .work-main { grid-template-columns: 1fr auto; gap: 3px 14px; }
-  .work-action { grid-area: 1 / 2 / 3; }
-  .work-summary { grid-column: 1; }
-  .collection { grid-template-columns: 21% 1fr; }
+.work-main::after { content: ''; position: absolute; inset: 0; }
+.work-code { position: relative; }
+.work-links a:hover, .work:has(.work-main:hover) h4 { color: var(--accent); }
+.work .arrow { width: 13px; height: 13px; }
+@media (max-width: 1000px) {
+  .collection ul { column-gap: 32px; }
+  .work { grid-template-columns: 27% 1fr; gap: 16px; }
+  .work-name { font-size: 1.32rem; }
+}
+@media (max-width: 860px) {
+  .collection ul { grid-template-columns: 1fr; row-gap: 26px; }
+  .work { grid-template-columns: min(26%, 150px) 1fr; gap: 5%; }
+  .work-copy { align-self: center; }
 }
 @media (max-width: 820px) {
   .filters { display: none; }
@@ -264,13 +288,11 @@ footer > svg { color: var(--accent); }
 @media (max-width: 700px) {
   .catalog-head { padding: 19px 0 14px; }
   .catalog-head h2 { font-size: 1.55rem; }
-  .collection { display: block; padding: 20px 0 12px; }
-  .collection h3 { color: var(--accent); margin: 0; font: 500 .91rem/1.6 var(--font-geist-sans),sans-serif; }
-  .work { display: block; }
-  .work-main { padding: 12px 0 16px; }
-  .work-name { font-size: 1.18rem; }
-  .work-summary { grid-column: 1/-1; text-wrap: pretty; }
-  .work-action { grid-area: 1 / 2; }
-  .work:has(.work-code) .work-main { grid-template-columns: 1fr auto 66px; column-gap: 10px; }
-  .work-code { position: absolute; top: 4px; right: 0; }
+  .collection { padding: 20px 0 24px; }
+  .collection h3 { font-size: .9rem; margin: 0 0 20px; }
+  .collection ul { row-gap: 20px; }
+  .work { grid-template-columns: 29% 1fr; }
+  .work-summary { margin: 6px 0 0; font-size: .9rem; }
+  .work-links { column-gap: 16px; }
+  .work-links a { font-size: .81rem; }
 }

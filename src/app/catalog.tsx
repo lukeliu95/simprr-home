@@ -1,24 +1,31 @@
 'use client'
 
+import Image from 'next/image'
 import { useState } from 'react'
 import { repoUrl, type Work, type WorkGroup } from '@/lib/projects'
 import { Arrow } from './graphics'
 
 function WorkRow({ work }: { work: Work }) {
-  const { name, summary, site, repo } = work
+  const { name, summary, cover, illustration, site, repo } = work
   const code = repo ? repoUrl(repo) : undefined
   return (
     <li className="work">
-      <a className={site ? 'work-main' : 'work-main repo-only'} href={site ?? code}>
-        <span className="work-name">{name}</span>
-        <span className="work-summary">{summary}</span>
-        <span className="work-action">{site ? '网站' : 'GitHub'} <Arrow diagonal /></span>
-      </a>
-      {site && code &&
-        <a className="work-code" aria-label={`在 GitHub 查看${name}的源码`} href={code}>
-          GitHub <Arrow diagonal />
-        </a>
-      }
+      <Image className="work-art" src={cover} alt={illustration} width={640} height={640}
+        sizes="(max-width: 520px) 28vw, (max-width: 860px) 21vw, 155px" />
+      <div className="work-copy">
+        <h4 className="work-name">{name}</h4>
+        <p className="work-summary">{summary}</p>
+        <div className="work-links">
+          <a className="work-main" href={site ?? code} aria-label={site ? `打开 ${name} 网站` : `在 GitHub 查看 ${name}`}>
+            {site ? '打开网站' : 'GitHub'} <Arrow diagonal />
+          </a>
+          {site && code &&
+            <a className="work-code" aria-label={`在 GitHub 查看 ${name} 的源码`} href={code}>
+              GitHub <Arrow diagonal />
+            </a>
+          }
+        </div>
+      </div>
     </li>
   )
 }

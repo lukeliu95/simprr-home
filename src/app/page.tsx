@@ -22,9 +22,8 @@ export default function Home() {
                     <Arrow diagonal={!!project.url}/>
                   </span>
                 </div>
-                {index === 0 && project.cover &&
-                  <Image className="plate" src={project.cover} alt="" width={1448} height={1086}
-                    sizes="(max-width: 700px) 78vw, (max-width: 1100px) 45vw, 490px" preload />}
+                <Image className="plate" src={project.cover} alt={project.illustration} width={1448} height={1086}
+                  sizes="(max-width: 700px) 78vw, (max-width: 1100px) 45vw, 490px" preload={index === 0} />
               </Link>
             </li>
           ))}

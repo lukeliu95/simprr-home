@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
+import { readFile } from 'node:fs/promises'
 import test from 'node:test'
 import { catalog, projects, repoUrl } from '../src/lib/projects.ts'
 
@@ -29,4 +31,17 @@ test('作品有标题、说明和有效的外部入口', () => {
       links.add(link.href)
     }
   }
+})
+
+test('每个项目有自己的简介、插图和图像说明', async () => {
+  const images = new Set()
+  const entries = [...projects, ...works]
+  for (const item of entries) {
+    assert(item.summary.trim() && item.illustration.trim(), item.name)
+    assert.match(item.cover, /^\/(?:works\/)?[a-z0-9-]+\.webp$/)
+    const bytes = await readFile(new URL('../public' + item.cover, import.meta.url))
+    assert.equal(bytes.toString('ascii', 8, 12), 'WEBP', item.name)
+    images.add(createHash('sha256').update(bytes).digest('hex'))
+  }
+  assert.equal(images.size, entries.length)
 })
