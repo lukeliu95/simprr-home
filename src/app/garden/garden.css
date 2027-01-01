@@ -90,6 +90,8 @@
 .garden-heading h1 { margin: 0; font-size: clamp(1.7rem, 5.8vw, 2.85rem); }
 .garden-heading img { width: 100%; height: auto; }
 .garden-heading + .prose { margin-top: 0; }
+.question-heading h1 { font-size: clamp(1.36rem, 5vw, 2.2rem); line-height: 1.45; }
+.question-heading + .byline + .prose { margin-top: 24px; }
 .garden-page .byline { color: var(--soft); font-size: .92rem; }
 .garden-page .prose p:has(> img) { margin: 1.6em 0 .6em; }
 .garden-page .prose p > img { display: block; margin: 0; width: 100%; }

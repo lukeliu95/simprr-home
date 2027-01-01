@@ -76,10 +76,10 @@ test('中文问答保留插图、署名和参考来源', () => {
   assert.equal(citations, 11)
 })
 
-test('每套种植方案和每种蔬菜均有独立、透明的插图和中文说明', () => {
+test('种植方案、蔬菜和种植问答均有独立、透明的插图和中文说明', () => {
   const images = new Set()
   const labels = new Set()
-  for (const group of ['plans', 'vegetables']) {
+  for (const group of ['plans', 'vegetables', 'questions']) {
     for (const { slug, illustration } of index[group]) {
       assert.match(illustration, /\p{Script=Han}/u, slug)
       assert.ok(!labels.has(illustration), slug)
@@ -93,5 +93,5 @@ test('每套种植方案和每种蔬菜均有独立、透明的插图和中文�
       images.add(digest)
     }
   }
-  assert.equal(images.size, 22)
+  assert.equal(images.size, 25)
 })
