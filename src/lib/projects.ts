@@ -3,7 +3,7 @@ export type Project = {
   name: string
   title: string
   summary: string
-  icon?: string
+  cover?: string
   url?: string
   sections: { heading: string; text: string }[]
 }
@@ -14,8 +14,8 @@ export const projects: Project[] = [
     slug: 'agrihelp',
     name: 'AgriHelp',
     title: '家庭种菜指南',
-    summary: '按阳台光照选菜，按花盆大小算土量。',
-    icon: '/radish.svg',
+    summary: '朝北的阳台，能种什么菜？\n种一盆小番茄，要准备多少土？',
+    cover: '/agrihelp-tomato.webp',
     url: process.env.NODE_ENV === 'development' && process.env.AGRIHELP_LOCAL_URL
       ? process.env.AGRIHELP_LOCAL_URL
       : process.env.AGRIHELP_URL,

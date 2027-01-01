@@ -26,7 +26,7 @@ export default async function Article(props: PageProps<'/blog/[slug]'>) {
     <article className="reading">
       <Link className="back" href="/blog">← 全部文章</Link>
       <h1>{title}</h1>
-      <time dateTime={date}>{date.replaceAll('-', '.')}</time>
+      <div className="byline"><i>Luke</i><time dateTime={date}>{date.replaceAll('-', '.')}</time></div>
       <div className="prose">
         <Markdown skipHtml remarkPlugins={[remarkGfm]}>{body}</Markdown>
       </div>

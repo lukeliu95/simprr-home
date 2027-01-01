@@ -26,10 +26,16 @@ export default async function Project(props: PageProps<'/projects/[slug]'>) {
     <article className="reading">
       <Link className="back" href="/#projects">← 返回项目目录</Link>
       <div className="project-heading">
-        {project.icon && <Image className="emblem" src={project.icon} alt="" width={96} height={88} />}
-        <div><h1>{project.name}</h1><p>{project.title}</p></div>
+        <div>
+          <h1>{project.title}</h1>
+          {project.url
+            ? <a className="launch" href={project.url}>打开 {project.name} <Arrow diagonal /></a>
+            : <p>{project.name}</p>}
+        </div>
+        {project.cover &&
+          <Image className="plate" src={project.cover} alt="" width={1448} height={1086}
+            sizes="(max-width: 520px) 30vw, 220px" preload />}
       </div>
-      {project.url && <a className="launch" href={project.url}>打开网站 <Arrow diagonal /></a>}
       <div className="prose">
         {project.sections.map(({ heading, text }) => (
           <section key={heading}><h2>{heading}</h2><p>{text}</p></section>
