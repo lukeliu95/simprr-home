@@ -1,7 +1,8 @@
 'use client'
 
 import Image from 'next/image'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { recordFilter } from './analytics'
 import { repoUrl, type Work, type WorkGroup } from '@/lib/projects'
 import { Arrow } from './graphics'
 
@@ -9,18 +10,20 @@ function WorkRow({ work }: { work: Work }) {
   const { name, summary, cover, illustration, site, repo } = work
   const code = repo ? repoUrl(repo) : undefined
   return (
-    <li className="work">
+    <li className="work" id={'work-' + work.slug}>
       <Image className="work-art" src={cover} alt={illustration} width={640} height={640}
         sizes="(max-width: 520px) 28vw, (max-width: 860px) 21vw, 155px" />
       <div className="work-copy">
         <h4 className="work-name">{name}</h4>
         <p className="work-summary">{summary}</p>
         <div className="work-links">
-          <a className="work-main" href={site ?? code} aria-label={site ? `打开 ${name} 网站` : `在 GitHub 查看 ${name}`}>
+          <a className="work-main" href={site ?? code} data-project={work.slug}
+            data-destination={site ? 'website' : 'github'} aria-label={site ? `打开网站 · ${name}` : `GitHub · ${name}`}>
             {site ? '打开网站' : 'GitHub'} <Arrow diagonal />
           </a>
           {site && code &&
-            <a className="work-code" aria-label={`在 GitHub 查看 ${name} 的源码`} href={code}>
+            <a className="work-code" aria-label={`GitHub · 查看 ${name} 的源码`} href={code}
+              data-project={work.slug} data-destination="github">
               GitHub <Arrow diagonal />
             </a>
           }
@@ -35,6 +38,21 @@ export function Catalog({ groups }: { groups: WorkGroup[] }) {
   const options = ['全部', ...groups.map(group => group.category)]
   const shown = groups.filter(group => selection === '全部' || group.category === selection)
   const count = shown.reduce((n, group) => n + group.items.length, 0)
+  function choose(category: string) {
+    if (category === selection) return
+    setSelection(category)
+    recordFilter(category)
+  }
+  useEffect(() => {
+    function revealProject() {
+      const id = location.hash.slice(1)
+      if (!id.startsWith('work-') || document.getElementById(id)) return
+      setSelection('全部')
+      requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView())
+    }
+    window.addEventListener('hashchange', revealProject)
+    return () => window.removeEventListener('hashchange', revealProject)
+  }, [])
   return (
     <section className="catalog" id="projects" aria-labelledby="catalog-title">
       <div className="catalog-head">
@@ -42,13 +60,13 @@ export function Catalog({ groups }: { groups: WorkGroup[] }) {
         <div className="filters" role="group" aria-label="按用途筛选">
           {options.map(option => (
             <button key={option} type="button" aria-pressed={option === selection}
-              onClick={() => setSelection(option)}>
+              onClick={() => choose(option)}>
               {option}
             </button>
           ))}
         </div>
         <select aria-label="按用途筛选" value={selection}
-          onChange={event => setSelection(event.target.value)}>
+          onChange={event => choose(event.target.value)}>
           {options.map(option => <option key={option}>{option}</option>)}
         </select>
       </div>

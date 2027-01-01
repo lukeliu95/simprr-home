@@ -1,4 +1,5 @@
 type ProjectPreview = {
+  slug: string
   name: string
   summary: string
   cover: string
@@ -6,7 +7,6 @@ type ProjectPreview = {
 }
 
 export type Project = ProjectPreview & {
-  slug: string
   title: string
   url?: string
   sections: { heading: string; text: string }[]
@@ -59,6 +59,7 @@ export const catalog: WorkGroup[] = [
     category: '产品与创作',
     items: [
       {
+        slug: 'gitmap',
         name: 'GitMap',
         summary: '贴上 GitHub 仓库地址，用一张流程图看懂用户能做什么、数据怎么走。',
         cover: '/works/gitmap.webp',
@@ -67,6 +68,7 @@ export const catalog: WorkGroup[] = [
         repo: 'GitMap',
       },
       {
+        slug: 'pm-quill',
         name: 'PM-Quill',
         summary: '把一个模糊的产品想法写成需求说明，比较技术方案、工作量和风险，再拆成开发任务。',
         cover: '/works/pm-quill.webp',
@@ -75,6 +77,7 @@ export const catalog: WorkGroup[] = [
         repo: 'PM-Quill',
       },
       {
+        slug: 'promptdeck',
         name: 'PromptDeck',
         summary: '按职业和任务找一张提示词卡片，填入自己的材料就能用。',
         cover: '/works/promptdeck.webp',
@@ -82,6 +85,7 @@ export const catalog: WorkGroup[] = [
         site: 'https://promptdeck.simprr.com/',
       },
       {
+        slug: 'shipyard',
         name: 'Shipyard',
         summary: '把每天的开发记录、遇到的问题和产品想法整理成文章，再按不同平台的读者调整写法。',
         cover: '/works/shipyard.webp',
@@ -90,6 +94,7 @@ export const catalog: WorkGroup[] = [
         repo: 'Shipyard',
       },
       {
+        slug: 'constellate',
         name: 'Constellate',
         summary: '根据你在 X 上公开关注的账号，画一张可以分享给朋友的兴趣地图。',
         cover: '/works/constellate.webp',
@@ -97,6 +102,7 @@ export const catalog: WorkGroup[] = [
         site: 'https://cx.simprr.com/',
       },
       {
+        slug: 'humane-product',
         name: 'humane-product',
         summary: '让编程助手沿着用户的操作步骤检查界面，删掉多余功能，改写难懂的提示。',
         cover: '/works/humane-product.webp',
@@ -109,6 +115,7 @@ export const catalog: WorkGroup[] = [
     category: '日常工具',
     items: [
       {
+        slug: 'miniusb',
         name: 'MiniUSB',
         summary: '用数据线把 iPad 接上 Mac，在 Safari 里打开接收页，让旧平板变成第二块屏幕。',
         cover: '/works/miniusb.webp',
@@ -116,6 +123,7 @@ export const catalog: WorkGroup[] = [
         repo: 'MiniUSB',
       },
       {
+        slug: 'little-beacon',
         name: '小灯塔',
         summary: '孩子在约定时间外玩游戏、看视频时，Mac 会先提醒，再关闭游戏或网页。',
         cover: '/works/little-beacon.webp',
@@ -123,6 +131,7 @@ export const catalog: WorkGroup[] = [
         repo: 'little-beacon',
       },
       {
+        slug: 'bg-tape',
         name: 'BG TAPE',
         summary: '把 YouTube 当作背景播放器，在一台复古磁带机上选曲、调音量，给工作或阅读配点声音。',
         cover: '/works/bg-tape.webp',
@@ -130,6 +139,7 @@ export const catalog: WorkGroup[] = [
         site: 'https://bg-tape-player.vercel.app/',
       },
       {
+        slug: 'luckybgm',
         name: 'LuckyBGM',
         summary: '选一段背景音乐，设好番茄钟，开始一轮专注。音乐和计时放在一处，写作时少切换一个窗口。',
         cover: '/works/luckybgm.webp',
@@ -142,6 +152,7 @@ export const catalog: WorkGroup[] = [
     category: '学习与阅读',
     items: [
       {
+        slug: 'lucid',
         name: '明读',
         summary: '没时间看完一场长访谈？按人物或主题找到感兴趣的内容，先读要点，再展开看完整解读。',
         cover: '/works/lucid.webp',
@@ -150,6 +161,7 @@ export const catalog: WorkGroup[] = [
         repo: 'lucid',
       },
       {
+        slug: 'echospeak',
         name: 'EchoSpeak',
         summary: '在 Mac 上练英语。每天花 20 分钟听、跟读、对话，开口就能收到纠音反馈。',
         cover: '/works/echospeak.webp',
@@ -157,6 +169,7 @@ export const catalog: WorkGroup[] = [
         repo: 'echospeak-ai',
       },
       {
+        slug: 'trend-signal',
         name: '趋势信号',
         summary: '浏览 X 时，扩展会从不断刷新的帖子里挑出值得细读的内容，在原处显示摘要。',
         cover: '/works/trend-signal.webp',
@@ -164,6 +177,7 @@ export const catalog: WorkGroup[] = [
         repo: 'twitterAnt',
       },
       {
+        slug: 'mingji',
         name: '命记学堂',
         summary: '用七关小游戏认识一张八字盘。从五行和干支开始，转动星图、点开讲解，逐步学会读盘。',
         cover: '/works/mingji.webp',
@@ -176,6 +190,7 @@ export const catalog: WorkGroup[] = [
     category: '游戏与实验',
     items: [
       {
+        slug: 'ant-house',
         name: '蚂蚁之家',
         summary: '画出红蓝两群蚂蚁，看它们相遇、交战。换个起点，哪一群能占上风？',
         cover: '/works/ant-house.webp',
@@ -183,6 +198,7 @@ export const catalog: WorkGroup[] = [
         site: 'https://ant-home.vercel.app/',
       },
       {
+        slug: 'goldminer',
         name: '山金矿工',
         summary: '用鼠标挥镐，或在镜头前握拳做出挥动的动作。敲开落下的矿石，看看能找到哪种宝石。',
         cover: '/works/goldminer.webp',
@@ -191,6 +207,7 @@ export const catalog: WorkGroup[] = [
         repo: 'mountain-gold-miner',
       },
       {
+        slug: 'blacktide',
         name: 'BLACKTIDE',
         summary: '一款在浏览器里玩的第一人称射击游戏。你守在最后一座海角的掩体里，面对从海里一波波涌来的敌人。',
         cover: '/works/blacktide.webp',
@@ -199,6 +216,7 @@ export const catalog: WorkGroup[] = [
         repo: 'blacktide-siege-of-the-last-cape',
       },
       {
+        slug: 'farmer-lab',
         name: '我是一个农民',
         summary: '四个智能体分工照料一座虚拟植物实验室。看它们如何决定浇水、补光和施肥，又怎样从判断失误中学习。',
         cover: '/works/farmer-lab.webp',
@@ -206,6 +224,7 @@ export const catalog: WorkGroup[] = [
         repo: 'I-am-a-farmer',
       },
       {
+        slug: 'ra2-commander',
         name: 'RA2 Commander',
         summary: '让多个智能体一起指挥《红色警戒 2》网页版，对战电脑。坐在指挥席旁，观察它们如何配合。',
         cover: '/works/ra2-commander.webp',
@@ -218,6 +237,7 @@ export const catalog: WorkGroup[] = [
     category: '小说',
     items: [
       {
+        slug: 'zero-one',
         name: '零点一元',
         summary: '算力降价后的六个月里，一名被裁的工程师、一个十九岁的年轻人和一家软件公司的创始人，各自寻找出路。',
         cover: '/works/zero-one.webp',
@@ -226,6 +246,7 @@ export const catalog: WorkGroup[] = [
         repo: 'zero-one-yuan',
       },
       {
+        slug: 'second-signature',
         name: '第二次署名',
         summary: '她回到博士开题前，决定把自己被抹去的名字写回项目书。这一次，她留下录音，备份证据，也找到了同伴。',
         cover: '/works/second-signature.webp',
@@ -234,6 +255,7 @@ export const catalog: WorkGroup[] = [
         repo: 'the-second-signature',
       },
       {
+        slug: 'baoen',
         name: '报恩这件小事',
         summary: '江苏南通，初三少年林知行遇到了一条来报恩的白鳝。一桩本该走向悲剧的意外，转成了江南春末的轻喜剧。',
         cover: '/works/baoen.webp',

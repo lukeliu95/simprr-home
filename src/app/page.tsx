@@ -1,19 +1,38 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { catalog, projects, projectHref } from '@/lib/projects'
+import { catalog, projects, projectHref, repoUrl } from '@/lib/projects'
+import { absolute, pageGraph, pageMetadata, projectList } from '@/lib/discovery'
+import { StructuredData } from './structured-data'
 import { Arrow } from './graphics'
 import { Catalog } from './catalog'
 import { PostList } from './post-list'
 
+const entries = [
+  ...projects.map(project => ({
+    ...project, name: project.title + ' · ' + project.name, url: absolute('/projects/' + project.slug),
+  })),
+  ...catalog.flatMap(group => group.items.map(work => ({
+    ...work, url: work.site ?? repoUrl(work.repo!),
+    code: work.site && work.repo ? repoUrl(work.repo) : undefined,
+  }))),
+]
+const info = {
+  path: '/', title: 'SImprr · Luke 的个人项目、开源工具与博客',
+  description: `浏览 Luke 在 SImprr 收录的 ${entries.length} 个个人项目，从家庭种菜指南、GitMap 到明读。按用途查找创作工具、日常应用、游戏与小说，访问网站或查看 GitHub 源码。`,
+}
+export const metadata = pageMetadata(info)
+
 export default function Home() {
   return (
     <>
-      <h1 className="sr-only">SImprr</h1>
+      <StructuredData value={pageGraph(info, 'CollectionPage', { mainEntity: projectList(entries) })} />
+      <h1 className="edition"><span className="sr-only">SImprr · </span>Luke 的个人项目与博客</h1>
       <section id="featured" aria-label="精选项目">
         <ul className="projects">
           {projects.map((project, index) => (
-            <li key={project.slug}>
-              <Link className="project" href={projectHref(project)}>
+            <li key={project.slug} id={'work-' + project.slug}>
+              <Link className="project" href={projectHref(project)} data-project={project.slug}
+                data-destination={project.url ? 'website' : 'detail'}>
                 <div className="info">
                   <h2>{project.title}</h2>
                   <p>{project.summary}</p>
@@ -23,7 +42,7 @@ export default function Home() {
                   </span>
                 </div>
                 <Image className="plate" src={project.cover} alt={project.illustration} width={1448} height={1086}
-                  sizes="(max-width: 700px) 78vw, (max-width: 1100px) 45vw, 490px" preload={index === 0} />
+                  sizes="(max-width: 440px) calc(82vw - 39px), (max-width: 700px) 320px, (max-width: 1100px) 45vw, 490px" preload={index === 0} />
               </Link>
             </li>
           ))}

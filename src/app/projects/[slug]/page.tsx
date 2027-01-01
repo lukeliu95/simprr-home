@@ -2,6 +2,8 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { projects } from '@/lib/projects'
+import { absolute, pageMetadata, pageGraph } from '@/lib/discovery'
+import { StructuredData } from '../../structured-data'
 import { Arrow } from '../../graphics'
 
 export const dynamicParams = false
@@ -12,24 +14,33 @@ export function generateStaticParams() {
 
 async function getProject({ params }: PageProps<'/projects/[slug]'>) {
   const { slug } = await params
-  return projects.find(project => project.slug === slug) ?? notFound()
+  const project = projects.find(project => project.slug === slug) ?? notFound()
+  const info = {
+    path: '/projects/' + slug, title: `${project.title} · ${project.name} · SImprr`,
+    description: project.summary,
+  }
+  return { ...project, info }
 }
 
 export async function generateMetadata(props: PageProps<'/projects/[slug]'>) {
-  const { name, title, summary } = await getProject(props)
-  return { title: `${name} · ${title}`, description: summary }
+  return pageMetadata((await getProject(props)).info)
 }
 
 export default async function Project(props: PageProps<'/projects/[slug]'>) {
   const project = await getProject(props)
   return (
     <article className="reading">
+      <StructuredData value={pageGraph(project.info, 'WebPage', {
+        image: absolute(project.cover),
+        mainEntity: { '@id': absolute('/#work-' + project.slug), '@type': 'CreativeWork',
+          name: project.title, alternateName: project.name, description: project.summary },
+      })} />
       <Link className="back" href="/#featured">← 返回首页</Link>
       <div className="project-heading">
         <div>
           <h1>{project.title}</h1>
           {project.url
-            ? <a className="launch" href={project.url}>打开 {project.name} <Arrow diagonal /></a>
+            ? <a className="launch" href={project.url} data-project={project.slug} data-destination="website">打开 {project.name} <Arrow diagonal /></a>
             : <p>{project.name}</p>}
         </div>
         <Image className="plate" src={project.cover} alt={project.illustration} width={1448} height={1086}
