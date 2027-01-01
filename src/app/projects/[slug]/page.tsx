@@ -24,7 +24,7 @@ export default async function Project(props: PageProps<'/projects/[slug]'>) {
   const project = await getProject(props)
   return (
     <article className="reading">
-      <Link className="back" href="/#projects">← 返回项目目录</Link>
+      <Link className="back" href="/#featured">← 返回首页</Link>
       <div className="project-heading">
         <div>
           <h1>{project.title}</h1>

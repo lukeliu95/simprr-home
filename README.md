@@ -4,7 +4,7 @@ SImprr 收录 Luke 的作品和文章。首页列出公开项目和最新三篇�
 
 ![SImprr 主页预览](docs/home.png)
 
-[字标 SVG](public/simprr.svg) · [设计规格](docs/2027-01-01-brand-spec.md) · [手机预览](docs/home-mobile.png)
+[字标 SVG](public/simprr.svg) · [设计规格](docs/2027-01-01-brand-spec.md) · [手机预览](docs/home-mobile.png) · [分类目录](docs/catalog.png)
 
 ## 本地运行
 
@@ -28,7 +28,10 @@ pnpm dev
 
 ## 加项目
 
-在 [项目清单](src/lib/projects.ts) 补一条记录。每个项目有唯一的短名、名称、中文标题、简介和介绍段落。可以用 `cover` 指定放在 `public/` 里的项目插图。第一个项目会在首页展示插图，每个项目的介绍页都可以有自己的插图。有公开网址就填 `url`，否则首页会打开 `/projects/项目短名`。主页只读取这份清单。
+在 [项目清单](src/lib/projects.ts) 中按用途登记。
+
+- 外部网站和 GitHub 作品放在 `catalog` 对应分类。填写 `name`、`summary`，再填写公开网址 `site` 或作者账号下的仓库名 `repo`。两者都有时，填写在同一条。
+- 需要站内详情页的项目放在 `projects`。每个项目有唯一的短名、名称、中文标题、简介和介绍段落。可以用 `cover` 指定放在 `public/` 里的项目插图。第一个项目会在首页展示插图，每个项目的介绍页都可以有自己的插图。有公开网址就填 `url`，否则首页会打开 `/projects/项目短名`。主页只读取这份清单。
 
 以下配置均可留空。改动后重启本地服务，或重新构建网站。
 

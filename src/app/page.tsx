@@ -1,14 +1,15 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { projects, projectHref } from '@/lib/projects'
+import { catalog, projects, projectHref } from '@/lib/projects'
 import { Arrow } from './graphics'
+import { Catalog } from './catalog'
 import { PostList } from './post-list'
 
 export default function Home() {
   return (
     <>
       <h1 className="sr-only">SImprr</h1>
-      <section id="projects" aria-label="项目">
+      <section id="featured" aria-label="精选项目">
         <ul className="projects">
           {projects.map((project, index) => (
             <li key={project.slug}>
@@ -29,6 +30,7 @@ export default function Home() {
           ))}
         </ul>
       </section>
+      <Catalog groups={catalog} />
       <section className="journal" aria-labelledby="journal-title">
         <div className="section-head">
           <h2 id="journal-title">博客</h2>
