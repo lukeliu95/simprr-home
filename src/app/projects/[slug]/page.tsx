@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import { projects } from '@/lib/projects'
 import { absolute, pageMetadata, pageGraph } from '@/lib/discovery'
 import { StructuredData } from '../../structured-data'
+import { Garden } from '../../garden/garden'
 import { Arrow } from '../../graphics'
 
 export const dynamicParams = false
@@ -28,6 +29,11 @@ export async function generateMetadata(props: PageProps<'/projects/[slug]'>) {
 
 export default async function Project(props: PageProps<'/projects/[slug]'>) {
   const project = await getProject(props)
+  if (project.slug === 'agrihelp') {
+    const standalone = process.env.NODE_ENV === 'development' && process.env.AGRIHELP_LOCAL_URL
+      ? process.env.AGRIHELP_LOCAL_URL : process.env.AGRIHELP_URL
+    return <Garden info={project.info} standalone={standalone} />
+  }
   return (
     <article className="reading">
       <StructuredData value={pageGraph(project.info, 'WebPage', {
@@ -47,7 +53,7 @@ export default async function Project(props: PageProps<'/projects/[slug]'>) {
           sizes="(max-width: 520px) 30vw, 220px" preload />
       </div>
       <div className="prose">
-        {project.sections.map(({ heading, text }) => (
+        {project.sections?.map(({ heading, text }) => (
           <section key={heading}><h2>{heading}</h2><p>{text}</p></section>
         ))}
       </div>

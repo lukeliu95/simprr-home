@@ -9,7 +9,8 @@ type ProjectPreview = {
 export type Project = ProjectPreview & {
   title: string
   url?: string
-  sections: { heading: string; text: string }[]
+  action?: string
+  sections?: { heading: string; text: string }[]
 }
 
 // 只登记愿意对外展示的项目，不扫描本地文件夹。
@@ -21,23 +22,7 @@ export const projects: Project[] = [
     summary: '按阳台的光照选菜，查阅 16 种蔬菜和香草的种植步骤，再用花盆尺寸算出要买多少土。',
     cover: '/agrihelp-tomato.webp',
     illustration: '挂着果实和黄花的番茄枝',
-    url: process.env.NODE_ENV === 'development' && process.env.AGRIHELP_LOCAL_URL
-      ? process.env.AGRIHELP_LOCAL_URL
-      : process.env.AGRIHELP_URL,
-    sections: [
-      {
-        heading: '家里哪儿能种菜？',
-        text: '南向阳台、背阴阳台、窗台和厨房，能种的菜各有不同。按空间和每天的日照时长，从 6 套方案里挑一套适合家里的。',
-      },
-      {
-        heading: '第一盆种什么？',
-        text: '从生菜、小番茄到小葱，16 种蔬菜和香草都写明了适宜温度、盆深和光照要求。从播种到采收，每一步都能查到。',
-      },
-      {
-        heading: '要买多少土？',
-        text: '选长方形种植箱或圆形花盆，填尺寸就能算出土量。比如长 50 厘米、宽 20 厘米的种植箱，填土 18 厘米深，需要 18 升土。',
-      },
-    ],
+    action: '打开种菜指南',
   },
 ]
 

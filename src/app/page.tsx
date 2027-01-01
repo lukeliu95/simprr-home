@@ -37,7 +37,7 @@ export default function Home() {
                   <h2>{project.title}</h2>
                   <p>{project.summary}</p>
                   <span className="visit">
-                    {project.url ? '打开' : '了解'} {project.name}
+                    {project.action ?? (project.url ? '打开 ' : '了解 ') + project.name}
                     <Arrow diagonal={!!project.url}/>
                   </span>
                 </div>
