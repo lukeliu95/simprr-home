@@ -124,7 +124,7 @@ nav a { letter-spacing: .08em; }
 .empty { color: var(--soft); margin: 20px 0 6px; font-size: .96rem; line-height: 1.8; }
 .post-list { margin-top: 16px; }
 .post-list a { display: flex; align-items: center; gap: 32px; padding: 21px 0; }
-.post-list span { flex: 1; overflow-wrap: anywhere; font: 600 1.33rem/1.55 var(--serif); }
+.post-list span { flex: 1; text-wrap: balance; overflow-wrap: anywhere; font: 600 1.33rem/1.55 var(--serif); }
 time { color: var(--soft); font-size: .91rem; font-variant-numeric: tabular-nums; }
 footer { border-top: 1px solid var(--rule); color: var(--soft); padding: 15px 0 20px; }
 footer, footer a { font-size: .83rem; }
@@ -180,7 +180,7 @@ body:has(.consent) { padding-bottom: 105px; }
 .prose a { color: var(--accent); text-decoration: underline; }
 .prose blockquote { color: var(--soft); margin: 1.5em; }
 .prose pre, .prose table { display: block; overflow-x: auto; }
-.prose pre { padding: 16px; background: #eeede7; font-size: .95rem; }
+.prose pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: 16px; background: #eeede7; font-size: .95rem; }
 .prose table { border-collapse: collapse; }
 .prose th, .prose td { padding: 6px 12px; border: 1px solid var(--rule); }
 .prose img { display: block; max-width: 100%; height: auto; margin: 1em auto; }

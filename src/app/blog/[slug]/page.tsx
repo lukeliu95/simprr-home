@@ -3,7 +3,7 @@ import Link from 'next/link'
 import Markdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { posts } from '@/lib/posts.mjs'
-import { excerpt } from '@/lib/excerpt.mjs'
+import { articleDetails } from '@/lib/excerpt.mjs'
 import { absolute, pageGraph, pageMetadata } from '@/lib/discovery'
 import { StructuredData } from '../../structured-data'
 
@@ -16,9 +16,11 @@ export function generateStaticParams() {
 async function getPost({ params }: PageProps<'/blog/[slug]'>) {
   const { slug } = await params
   const post = posts().find(post => post.slug === slug) ?? notFound()
+  const { description, cover } = articleDetails(post.body)
   const info = {
     path: '/blog/' + slug, title: post.title + ' · Luke · SImprr', date: post.date,
-    description: excerpt(post.body) || post.title + ' · Luke 的博客',
+    description: description || post.title + ' · Luke 的博客',
+    image: cover && { url: absolute(cover.url), alt: cover.alt },
   }
   return { ...post, info }
 }
@@ -33,6 +35,7 @@ export default async function Article(props: PageProps<'/blog/[slug]'>) {
     <article className="reading">
       <StructuredData value={pageGraph(info, 'BlogPosting', {
         headline: title, mainEntityOfPage: absolute(info.path),
+        isPartOf: { '@id': absolute('/blog#page'), '@type': 'Blog', url: absolute('/blog') },
       })} />
       <Link className="back" href="/blog">← 全部文章</Link>
       <h1>{title}</h1>

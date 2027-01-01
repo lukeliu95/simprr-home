@@ -13,3 +13,17 @@ export function excerpt(body) {
   }
   return ''
 }
+
+/** @param {string} body */
+export function articleDetails(body) {
+  const summary = /^<!-- 摘要 (.+?) -->/.exec(body)?.[1]?.trim()
+  for (const block of fromMarkdown(body).children) {
+    if (block.type !== 'paragraph') continue
+    for (const item of block.children) {
+      if (item.type === 'image' && item.url.startsWith('/blog/') && item.alt) {
+        return { description: summary || excerpt(body), cover: { url: item.url, alt: item.alt } }
+      }
+    }
+  }
+  return { description: summary || excerpt(body), cover: undefined }
+}
