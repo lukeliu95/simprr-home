@@ -3,6 +3,9 @@ import Link from 'next/link'
 import Markdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { posts } from '@/lib/posts.mjs'
+import { excerpt } from '@/lib/excerpt.mjs'
+import { absolute, pageGraph, pageMetadata } from '@/lib/discovery'
+import { StructuredData } from '../../structured-data'
 
 export const dynamicParams = false
 
@@ -12,18 +15,25 @@ export function generateStaticParams() {
 
 async function getPost({ params }: PageProps<'/blog/[slug]'>) {
   const { slug } = await params
-  return posts().find(post => post.slug === slug) ?? notFound()
+  const post = posts().find(post => post.slug === slug) ?? notFound()
+  const info = {
+    path: '/blog/' + slug, title: post.title + ' · Luke · SImprr', date: post.date,
+    description: excerpt(post.body) || post.title + ' · Luke 的博客',
+  }
+  return { ...post, info }
 }
 
 export async function generateMetadata(props: PageProps<'/blog/[slug]'>) {
-  const { title } = await getPost(props)
-  return { title }
+  return pageMetadata((await getPost(props)).info)
 }
 
 export default async function Article(props: PageProps<'/blog/[slug]'>) {
-  const { date, title, body } = await getPost(props)
+  const { date, title, body, info } = await getPost(props)
   return (
     <article className="reading">
+      <StructuredData value={pageGraph(info, 'BlogPosting', {
+        headline: title, mainEntityOfPage: absolute(info.path),
+      })} />
       <Link className="back" href="/blog">← 全部文章</Link>
       <h1>{title}</h1>
       <div className="byline"><i>Luke</i><time dateTime={date}>{date.replaceAll('-', '.')}</time></div>

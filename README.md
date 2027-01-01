@@ -28,10 +28,10 @@ pnpm dev
 
 ## 加项目
 
-在 [项目清单](src/lib/projects.ts) 中按用途登记。每件作品都要填写名称 `name`、简介 `summary`、插图路径 `cover` 和图片说明 `illustration`。例如把图片放在 `public/works/gitmap.webp`，路径写成 `/works/gitmap.webp`。可参考[插图规格和提示词](docs/2027-01-01-illustrated-catalog.md)。
+在 [项目清单](src/lib/projects.ts) 中按用途登记。每件作品都要填写唯一短名 `slug`、名称 `name`、简介 `summary`、插图路径 `cover` 和图片说明 `illustration`。例如 GitMap 的短名是 `gitmap`，图片放在 `public/works/gitmap.webp`，路径写成 `/works/gitmap.webp`，可直接分享 [GitMap 的位置](https://simprr.com/#work-gitmap)。短名也用于统计，发布后尽量保持不变。可参考[插图规格和提示词](docs/2027-01-01-illustrated-catalog.md)。
 
 - 外部网站和 GitHub 作品放在 `catalog` 对应分类。填写公开网址 `site` 或作者账号下的仓库名 `repo`。两者都有时，填在同一条。
-- 需要站内详情页的项目放在 `projects`。再填写唯一短名 `slug`、中文标题 `title` 和介绍段落 `sections`。有公开网址就填 `url`，否则首页会打开 `/projects/项目短名`。
+- 需要站内详情页的项目放在 `projects`。再填写中文标题 `title` 和介绍段落 `sections`。有公开网址就填 `url`，否则首页会打开 `/projects/项目短名`。
 
 以下配置均可留空。改动后重启本地服务，或重新构建网站。
 
@@ -39,7 +39,14 @@ pnpm dev
 | --- | --- |
 | `AGRIHELP_LOCAL_URL` | 开发时优先使用的种菜站地址，放在 `.env.development.local` |
 | `AGRIHELP_URL` | 种菜站公开网址，留空时展示介绍 |
-| `SITE_URL` | 主页的完整站点地址，用于生成站点地图。留空时地图没有条目 |
+| `SITE_URL` | 正式站点的 HTTPS 地址，供规范网址、分享、站点地图和统计使用。留空时地图没有条目，统计关闭，页面元数据使用 SImprr 主域名。独立部署时请填自己的地址 |
+| `GA_MEASUREMENT_ID` | GA4 网站数据流的衡量 ID，仅在生产环境设置。访客允许后才会向 Google 加载统计代码 |
+
+## 搜索与统计
+
+站点地图只列出可收录的页面。空博客仍可访问，发布首篇文章后博客目录和文章页会自动加入。摘要取自 Markdown 正文的首个文字段落。页面的分享图见 [share.png](public/share.png)。
+
+主页、项目介绍和文章使用同一个访问统计选项，访客可在页脚修改。GA4 按内容组 `portfolio` 筛选主页数据。部署时避免同时接入其他页面浏览标签，并关闭该数据流基于浏览器历史记录的自动页面浏览，以免与手动计数重复。事件和测试步骤见[搜索与统计说明](docs/2027-01-01-discovery.md)。
 
 ## 验证
 

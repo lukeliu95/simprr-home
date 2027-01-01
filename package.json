@@ -17,6 +17,8 @@
   "packageManager": "pnpm@10.34.5",
   "dependencies": {
     "geist": "1.7.0",
+    "mdast-util-from-markdown": "2.1.0",
+    "mdast-util-to-string": "4.0.0",
     "next": "16.3.3",
     "react": "19.2.6",
     "react-dom": "19.2.6",
