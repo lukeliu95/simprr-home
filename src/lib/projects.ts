@@ -104,16 +104,6 @@ export const catalog: WorkGroup[] = [
         repo: 'little-beacon',
       },
       {
-        name: 'KidGuard',
-        summary: '在浏览器里拦住让孩子分心的游戏和短视频网站。',
-        repo: 'kid-guard',
-      },
-      {
-        name: '花在哪里了',
-        summary: '拍下购物小票，按周、按月看钱花在了哪里。',
-        repo: 'receipt-insight',
-      },
-      {
         name: 'BG TAPE',
         summary: '用磁带机样式的播放器听 YouTube 背景音乐。',
         site: 'https://bg-tape-player.vercel.app/',
