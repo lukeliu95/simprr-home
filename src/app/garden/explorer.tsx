@@ -18,6 +18,25 @@ function queryFromUrl() {
   return (new URLSearchParams(window.location.search).get('q') ?? '').slice(0, 60)
 }
 
+function GuideList({ entries }: { entries: typeof plans | typeof questions }) {
+  return (
+    <ul className="garden-plans">
+      {entries.map(entry => (
+        <li key={entry.slug}>
+          <Link href={entry.path} prefetch={false}>
+            <Image src={entry.cover} alt="" width={88} height={88} sizes="(max-width: 760px) 68px, 88px" />
+            <div>
+              <h3><GuideText>{entry.title}</GuideText></h3>
+              {entry.section === 'plans' && <span><GuideText>{entry.sun}</GuideText></span>}
+            </div>
+            <Arrow />
+          </Link>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 export function Explorer() {
   const initial = useSyncExternalStore(subscribe, queryFromUrl, () => '')
   const [query, setQuery] = useState<string>()
@@ -62,11 +81,7 @@ export function Explorer() {
   const reading = articles.length > 0 && (
     <section id="questions">
       <h2>种植问答 <sup>{articles.length}</sup></h2>
-      <ul className="garden-plans">
-        {articles.map(q => (
-          <li key={q.slug}><Link href={q.path}><h3>{q.title}</h3><Arrow /></Link></li>
-        ))}
-      </ul>
+      <GuideList entries={articles} />
     </section>
   )
 
@@ -101,20 +116,7 @@ export function Explorer() {
         {spaces.length > 0 && (
           <section id="plans">
             <h2>居家种菜方案 <sup>{spaces.length}</sup></h2>
-            <ul className="garden-plans">
-              {spaces.map(plan => (
-                <li key={plan.slug}>
-                  <Link href={plan.path} prefetch={false}>
-                    <Image src={plan.cover} alt="" width={88} height={88} sizes="(max-width: 760px) 68px, 88px" />
-                    <div>
-                      <h3><GuideText>{plan.title}</GuideText></h3>
-                      <span><GuideText>{plan.sun}</GuideText></span>
-                    </div>
-                    <Arrow />
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <GuideList entries={spaces} />
           </section>
         )}
         <Soil />

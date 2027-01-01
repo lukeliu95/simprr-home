@@ -12,7 +12,7 @@ function withCover<T extends { section: string; slug: string; illustration: stri
 
 export const plans = section('plans', index.plans).map(withCover)
 export const vegetables = section('vegetables', index.vegetables).map(withCover)
-export const questions = section('questions', index.questions)
+export const questions = section('questions', index.questions).map(withCover)
 export const information = section('info', index.info)
 export const guides = [...plans, ...vegetables, ...questions]
 export const gardenPages = [...guides, ...information]

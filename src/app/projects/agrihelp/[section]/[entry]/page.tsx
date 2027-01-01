@@ -51,12 +51,13 @@ export default async function Guide(props: Props) {
           author: credit, mainEntity: {
             '@type': 'Article', headline: guide.title, author: credit,
             inLanguage: 'zh-CN', datePublished: question.published, url: absolute(guide.path),
+            image: info.image?.url,
           },
         }),
       })} />
       <Link className="back" href={gardenPath + '#' + guide.section}>← 家庭种菜指南</Link>
       {'cover' in guide ? (
-        <div className="garden-heading">
+        <div className={question ? 'garden-heading question-heading' : 'garden-heading'}>
           <h1><GuideText>{guide.title}</GuideText></h1>
           <Image src={guide.cover} alt={guide.illustration} width={204} height={204}
             sizes="(max-width: 680px) 31vw, 204px" loading="eager" />

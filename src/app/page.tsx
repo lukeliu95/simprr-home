@@ -48,7 +48,6 @@ export default function Home() {
           ))}
         </ul>
       </section>
-      <Catalog groups={catalog} />
       <section className="journal" aria-labelledby="journal-title">
         <div className="section-head">
           <h2 id="journal-title">博客</h2>
@@ -56,6 +55,7 @@ export default function Home() {
         </div>
         <PostList limit={3} />
       </section>
+      <Catalog groups={catalog} />
     </>
   )
 }
