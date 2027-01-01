@@ -11,14 +11,25 @@ test('首页进入家庭种菜指南，目录收录全部公开文章', () => {
   assert.equal(garden.action, '打开种菜指南')
   assert.equal(index.plans.length, 6)
   assert.equal(index.vegetables.length, 16)
+  assert.equal(index.questions.length, 3)
+  assert.equal(index.info.length, 4)
   for (const [section, entries] of Object.entries(index)) {
     const files = readdirSync('garden/' + section).filter(name => name.endsWith('.md'))
     assert.deepEqual(entries.map(e => e.slug + '.md').sort(), files.sort())
     for (const entry of entries) {
       assert.match(entry.slug, /^[a-z0-9-]+$/)
-      assert.ok(entry.tags.length && entry.light && entry.sun)
       const text = readFileSync('garden/' + section + '/' + entry.slug + '.md', 'utf8')
       assert.equal(text.split('\n')[0], '# ' + entry.title)
+      assert.doesNotMatch(text, /(?:\]\(|simprr\.com)\/(?:zh|en|ja|fr|es|de|ar|ko)\b/)
+      if (section === 'questions') {
+        assert.ok(index.vegetables.some(v => v.slug === entry.crop))
+        assert.ok(entry.credit && Date.parse(entry.published))
+        assert.match(text, /## 资料来源/)
+        assert.match(text, /## 先确认适用条件/)
+        continue
+      }
+      if (section === 'info') continue
+      assert.ok(entry.tags.length && entry.light && entry.sun)
       const sections = section === 'plans'
         ? ['准备清单', '分阶段种植', '日常照料', '容易出错的地方']
         : ['种植条件', '配土和养护', '从种下到采收', '常见问题']
@@ -44,4 +55,22 @@ test('长方形和圆形花盆可用厘米或英寸计算土量', () => {
     assert.equal(litres(true, 'cm', 0, invalid, 10), null)
     assert.equal(litres(false, 'cm', invalid, 10, 10), null)
   }
+})
+
+test('中文问答保留插图、署名和参考来源', () => {
+  const figures = new Set()
+  let citations = 0
+  for (const entry of index.questions) {
+    const body = readFileSync('garden/questions/' + entry.slug + '.md', 'utf8')
+    const media = [...body.matchAll(/!\[([^\]]+)\]\((\/garden\/questions\/[a-z-]+\.webp)\)/g)]
+    assert.equal(media.length, (body.match(/图片署名/g) || []).length)
+    for (const [, alt, src] of media) {
+      assert.ok(alt)
+      assert.equal(readFileSync('public' + src).toString('ascii', 8, 12), 'WEBP')
+      figures.add(src)
+    }
+    citations += [...body.split('## 资料来源')[1].matchAll(/^[-] .*\]\(https:\/\//gm)].length
+  }
+  assert.equal(figures.size, 4)
+  assert.equal(citations, 11)
 })

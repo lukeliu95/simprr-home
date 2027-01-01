@@ -1,26 +1,24 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { absolute, pageGraph } from '@/lib/discovery'
-import { archive, guides, languages, questions } from '@/lib/garden'
+import { guides, information } from '@/lib/garden'
 import { StructuredData } from '../structured-data'
 import { Explorer } from './explorer'
 import './garden.css'
 
 type Props = {
   info: { path: string; title: string; description: string }
-  standalone?: string
 }
 
-export function Garden({ info, standalone }: Props) {
-  const contents = [...guides, ...questions]
+export function Garden({ info }: Props) {
   return (
     <article className="garden">
       <StructuredData value={pageGraph(info, 'CollectionPage', {
         image: absolute('/agrihelp-tomato.webp'),
         about: { '@id': absolute('/#work-agrihelp') },
         mainEntity: {
-          '@type': 'ItemList', numberOfItems: contents.length,
-          itemListElement: contents.map(({ title, path }, i) => ({
+          '@type': 'ItemList', numberOfItems: guides.length,
+          itemListElement: guides.map(({ title, path }, i) => ({
             '@type': 'ListItem', name: title, url: absolute(path), position: i + 1,
           })),
         },
@@ -32,14 +30,8 @@ export function Garden({ info, standalone }: Props) {
         <Image src="/agrihelp-tomato.webp" width={1448} height={1086} alt="" sizes="(max-width: 700px) 24vw, 232px" />
       </div>
       <Explorer />
-      <section id="languages">
-        <h2>多语言种植指南</h2>
-        <div className="garden-languages">
-          {languages.map(([code, language]) => (
-            <a key={code} lang={code} hrefLang={code} href={archive + '/' + code}>{language}</a>
-          ))}
-          {standalone && <a href={standalone}>独立版 AgriHelp</a>}
-        </div>
+      <section id="info" aria-label="指南说明">
+        {information.map(page => <Link key={page.slug} href={page.path}>{page.title}</Link>)}
       </section>
     </article>
   )

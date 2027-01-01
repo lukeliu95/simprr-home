@@ -29,11 +29,7 @@ export async function generateMetadata(props: PageProps<'/projects/[slug]'>) {
 
 export default async function Project(props: PageProps<'/projects/[slug]'>) {
   const project = await getProject(props)
-  if (project.slug === 'agrihelp') {
-    const standalone = process.env.NODE_ENV === 'development' && process.env.AGRIHELP_LOCAL_URL
-      ? process.env.AGRIHELP_LOCAL_URL : process.env.AGRIHELP_URL
-    return <Garden info={project.info} standalone={standalone} />
-  }
+  if (project.slug === 'agrihelp') return <Garden info={project.info} />
   return (
     <article className="reading">
       <StructuredData value={pageGraph(project.info, 'WebPage', {

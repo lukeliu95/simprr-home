@@ -332,5 +332,46 @@
         "秋"
       ]
     }
+  ],
+  "questions": [
+    {
+      "slug": "container-lettuce-water-harvest",
+      "title": "盆栽生菜浇水和采叶：看盆土、排水与叶片",
+      "crop": "lettuce",
+      "published": "2026-09-26T14:08:11.984Z",
+      "credit": "AgriHelp 编辑部"
+    },
+    {
+      "slug": "pepper-seedlings-outdoor-acclimation",
+      "title": "辣椒幼苗上阳台前怎么炼苗：从遮阴、避风到逐步见光",
+      "crop": "chili-pepper",
+      "published": "2026-09-26T14:05:19.635Z",
+      "credit": "AgriHelp 编辑部"
+    },
+    {
+      "slug": "potted-tomato-watering",
+      "title": "盆栽番茄多久浇一次水？先看盆土，再决定是否浇",
+      "crop": "cherry-tomato",
+      "published": "2026-09-26T07:12:13.485Z",
+      "credit": "AgriHelp 编辑部"
+    }
+  ],
+  "info": [
+    {
+      "slug": "about",
+      "title": "关于指南"
+    },
+    {
+      "slug": "editorial-policy",
+      "title": "编辑说明"
+    },
+    {
+      "slug": "contact",
+      "title": "联系与纠错"
+    },
+    {
+      "slug": "privacy",
+      "title": "隐私说明"
+    }
   ]
 }

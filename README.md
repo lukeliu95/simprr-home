@@ -15,7 +15,7 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-无需数据库、账号或其他项目的源码。首页的家庭种菜指南直接打开 [AgriHelp](https://simprr.com/projects/agrihelp)。公开正文在 [garden](garden/)，目录和筛选信息在 [index.json](garden/index.json)。新增文章时同步登记目录，标题要和 Markdown 一级标题一致。多语言旧站仍由原地址提供。
+无需数据库、账号或其他项目的源码。首页的家庭种菜指南直接打开 [AgriHelp](https://simprr.com/projects/agrihelp)。公开正文在 [garden](garden/)，目录和筛选信息在 [index.json](garden/index.json)。新增文章时同步登记目录，标题要和 Markdown 一级标题一致。站内只提供中文，旧中文地址永久跳转至对应内容。参见[种菜指南维护说明](docs/2027-01-01-garden-zh.md)。
 
 ## 写博客
 
@@ -37,8 +37,6 @@ pnpm dev
 
 | 变量 | 用途 |
 | --- | --- |
-| `AGRIHELP_LOCAL_URL` | 开发时在指南底部额外提供独立版入口，放在 `.env.development.local` |
-| `AGRIHELP_URL` | 选填的独立版入口，留空不影响内置种菜内容 |
 | `SITE_URL` | 正式站点的 HTTPS 地址，供规范网址、分享、站点地图和统计使用。留空时地图没有条目，统计关闭，页面元数据使用 SImprr 主域名。独立部署时请填自己的地址 |
 | `GA_MEASUREMENT_ID` | GA4 网站数据流的衡量 ID，仅在生产环境设置。访客允许后才会向 Google 加载统计代码 |
 

@@ -1,18 +1,30 @@
 'use client'
 
 import Link from 'next/link'
-import { useState } from 'react'
+import { useState, useSyncExternalStore } from 'react'
 import { plans, questions, vegetables } from '@/lib/garden'
 import { Arrow } from '../graphics'
 import { Soil } from './soil'
 
+// 兼容旧中文搜索链接，同时保留预渲染的完整目录。
+function subscribe(update: () => void) {
+  window.addEventListener('popstate', update)
+  return () => window.removeEventListener('popstate', update)
+}
+
+function queryFromUrl() {
+  return (new URLSearchParams(window.location.search).get('q') ?? '').slice(0, 60)
+}
+
 export function Explorer() {
-  const [query, setQuery] = useState('')
+  const initial = useSyncExternalStore(subscribe, queryFromUrl, () => '')
+  const [query, setQuery] = useState<string>()
+  const term = query ?? initial
   const [light, setLight] = useState('')
-  const terms = query.trim().split(/\s+/).filter(Boolean)
+  const terms = term.trim().split(/\s+/).filter(Boolean)
   const searching = !!terms.length || !!light
   const matches = (text: string) => terms.every(term => text.includes(term))
-  const includes = (entry: typeof plans[number]) =>
+  const includes = (entry: typeof plans[number] | typeof vegetables[number]) =>
     (!light || entry.light === light) && matches([entry.title, entry.light, entry.sun, ...entry.tags].join(' '))
   const crops = vegetables.filter(includes)
   const spaces = plans.filter(includes)
@@ -49,7 +61,7 @@ export function Explorer() {
       <h2>种植问答 <sup>{articles.length}</sup></h2>
       <ul className="garden-plans">
         {articles.map(q => (
-          <li key={q.slug}><a href={q.path}><h3>{q.title}</h3><Arrow /></a></li>
+          <li key={q.slug}><Link href={q.path}><h3>{q.title}</h3><Arrow /></Link></li>
         ))}
       </ul>
     </section>
@@ -58,9 +70,9 @@ export function Explorer() {
   return (
     <>
       <div className="garden-toolbar">
-        <search>
+        <search id="search">
           <input type="search" aria-label="搜索种菜指南" placeholder="搜菜名、季节或环境"
-            maxLength={60} value={query} onChange={e => setQuery(e.target.value)} />
+            maxLength={60} value={term} onChange={e => setQuery(e.target.value)} />
           <select aria-label="按光照筛选" value={light} onChange={e => setLight(e.target.value)}>
             <option value="">全部光照</option>
             <option>散射光</option>
@@ -75,7 +87,6 @@ export function Explorer() {
             <a href="#questions">种植问答</a>
           </>}
           <a href="#soil">算土量</a>
-          <a href="#languages">多语言</a>
         </div>
       </div>
       <p role="status" className={searching ? 'garden-status' : 'sr-only'}>
