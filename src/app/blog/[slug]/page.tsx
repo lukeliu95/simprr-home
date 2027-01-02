@@ -30,9 +30,9 @@ export async function generateMetadata(props: PageProps<'/blog/[slug]'>) {
 }
 
 export default async function Article(props: PageProps<'/blog/[slug]'>) {
-  const { date, title, body, info } = await getPost(props)
+  const { date, title, body, info, slug } = await getPost(props)
   return (
-    <article className="reading">
+    <article className="reading" data-article={slug}>
       <StructuredData value={pageGraph(info, 'BlogPosting', {
         headline: title, mainEntityOfPage: absolute(info.path),
         isPartOf: { '@id': absolute('/blog#page'), '@type': 'Blog', url: absolute('/blog') },

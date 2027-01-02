@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useSyncExternalStore } from 'react'
 import { usePathname } from 'next/navigation'
+import { onPageReady } from '@/lib/page-ready'
 
 const storageKey = 'simprr.home.analytics.v1'
 const ttl = 180 * 86400 * 1000
@@ -129,31 +130,30 @@ export function Analytics({ id, origin }: { id: string; origin: string }) {
       return
     }
     const url = origin + path
-    // 没有规范地址的错误页、草稿和任意输入的网址不进入报表。
-    if (document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href !== url) {
-      previous = ''
-      return
-    }
-    if (!enabled) start(id, url)
     const slug = articleId(path)
-    if (previous !== url) {
-      const from = referrer()
-      previous = url
-      record('page_view', { page_title: document.title, page_referrer: from, ...(slug && { article_id: slug }) })
-    }
-    document.addEventListener('click', linkClick, true)
-    // 只记录最后一段进入视口，无法据此判断读者是否读完。
-    const end = document.querySelector('article .prose > :last-child')
+    const from = referrer()
+    if (previous !== url) previous = ''
     let observer: IntersectionObserver | undefined
-    if (slug && end && 'IntersectionObserver' in window) {
-      observer = new IntersectionObserver(entries => {
-        if (previous !== url || !entries.some(entry => entry.isIntersecting)) return
-        observer?.disconnect()
-        record('article_end', { article_id: slug })
-      })
-      observer.observe(end)
-    }
+    const cancel = onPageReady(url, slug, end => {
+      if (location.origin + location.pathname !== url || readChoice() !== 'allow') return
+      if (!enabled) start(id, url)
+      if (previous !== url) {
+        previous = url
+        record('page_view', { page_title: document.title, page_referrer: from, ...(slug && { article_id: slug }) })
+      }
+      document.addEventListener('click', linkClick, true)
+      // 只记录最后一段进入视口，无法据此判断读者是否读完。
+      if (slug && end && 'IntersectionObserver' in window) {
+        observer = new IntersectionObserver(entries => {
+          if (previous !== url || !entries.some(entry => entry.isIntersecting)) return
+          observer?.disconnect()
+          record('article_end', { article_id: slug })
+        })
+        observer.observe(end)
+      }
+    })
     return () => {
+      cancel()
       observer?.disconnect()
       document.removeEventListener('click', linkClick, true)
     }
