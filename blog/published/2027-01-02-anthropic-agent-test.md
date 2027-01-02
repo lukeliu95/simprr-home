@@ -99,5 +99,3 @@ GLM 看了一下，觉得已经涨过去一截了，跟我说，现在就可以�
 ---
 
 按我在 ZCode 里记录的持仓和[美股收盘价](https://chartexchange.com/symbol/nasdaq-ant/historical/)估算，比较的是 2026 年 11 月 27 日至 12 月 28 日的账面变化，按同一汇率折算，未计税费。买卖由我自己决定。
-
-延伸阅读 [填个表，为什么要问大模型六次？](/blog/sam-six-questions)

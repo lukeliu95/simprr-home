@@ -4,23 +4,24 @@ import { posts } from '@/lib/posts.mjs'
 import { absolute, pageGraph, pageMetadata } from '@/lib/discovery'
 import { StructuredData } from '../structured-data'
 
-function blogInfo(empty: boolean) {
+function blogInfo(latestTitle?: string) {
+  const empty = !latestTitle
   return {
     path: '/blog', title: 'Luke 的博客 · SImprr', empty,
     description: empty ? 'Luke 的个人博客。目前还没有发表文章，可以先浏览 SImprr 的个人项目和开源作品。'
-      : 'Luke 的开发笔记。读 GBaseSam 系列，了解 Mac 桌面 Agent 如何减少模型调用、验证网页保存结果、换算截图坐标，以及区分用户指令和应用声音。',
+      : `Luke 的个人博客。最新文章《${latestTitle}》`,
   }
 }
 
 export function generateMetadata() {
-  return pageMetadata(blogInfo(posts().length === 0))
+  return pageMetadata(blogInfo(posts()[0]?.title))
 }
 
 export default function Blog() {
   const entries = posts()
   return (
     <div className="reading archive">
-      <StructuredData value={pageGraph(blogInfo(!entries.length), 'Blog', {
+      <StructuredData value={pageGraph(blogInfo(entries[0]?.title), 'Blog', {
         blogPost: entries.map(({ slug, title, date }) => ({
           '@type': 'BlogPosting', '@id': absolute('/blog/' + slug + '#page'), headline: title, url: absolute('/blog/' + slug), datePublished: date,
         })),
